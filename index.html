@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجموعة أدوات الذكاء الاصطناعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ================================================
+       DESIGN TOKENS
+    ================================================ */
+    :root {
+      --bg:        #0f1117;
+      --bg2:       #181c27;
+      --bg3:       #1e2235;
+      --border:    rgba(255,255,255,0.07);
+      --border2:   rgba(255,255,255,0.12);
+
+      --indigo:    #6366f1;
+      --indigo-h:  #7c7ff7;
+      --indigo-s:  rgba(99,102,241,0.15);
+      --teal:      #14b8a6;
+      --teal-s:    rgba(20,184,166,0.15);
+      --rose:      #f43f5e;
+
+      --text:      #e8eaf0;
+      --text2:     #8b90a8;
+      --text3:     #5a5f78;
+
+      --radius:    14px;
+      --radius-sm: 9px;
+      --shadow:    0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    /* ================================================
+       RESET & BASE
+    ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ================================================
+       BACKGROUND DECORATION
+    ================================================ */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -200px; left: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(20,184,166,0.08) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ================================================
+       HEADER
+    ================================================ */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,17,23,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.1rem; font-weight: 800; color: var(--text);
+    }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff;
+    }
+
+    /* ================================================
+       APP NAVIGATION
+    ================================================ */
+    .app-nav {
+      display: flex; gap: 6px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .app-nav-btn {
+      display: flex; align-items: center; gap-: 8px;
+      padding: 8px 18px; border-radius: 9px;
+      border: none; cursor: pointer; font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--text2);
+      background: transparent;
+      transition: all 0.2s;
+      gap: 7px;
+    }
+    .app-nav-btn:hover { color: var(--text); background: var(--bg2); }
+    .app-nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--indigo), #818cf8);
+      box-shadow: 0 2px 12px rgba(99,102,241,0.4);
+    }
+    .app-nav-btn i { font-size: 0.85rem; }
+
+    /* ================================================
+       MAIN LAYOUT
+    ================================================ */
+    .main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; position: relative; z-index: 1; }
+
+    /* ================================================
+       ██████  TOOLS APP
+    ================================================ */
+    .tools-tabs {
+      display: flex; gap: 4px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px; margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .tool-tab-btn {
+      flex: 1; min-width: 140px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: var(--radius-sm);
+      border: none; cursor: pointer; font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--text2); background: transparent;
+      transition: all 0.2s;
+    }
+    .tool-tab-btn:hover { color: var(--text); background: var(--bg3); }
+    .tool-tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--indigo) 0%, #818cf8 100%);
+      box-shadow: 0 2px 14px rgba(99,102,241,0.35);
+    }
+    .tool-tab-btn i { font-size: 1rem; }
+
+    /* ================================================
+       PANELS — TOOLS
+    ================================================ */
+    .tool-panel { display: none; animation: fadeSlide 0.25s ease; }
+    @keyframes fadeSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+    .panel-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .panel-title {
+      font-size: 1.25rem; font-weight: 800; color: var(--text);
+      margin-bottom: 22px; display: flex; align-items: center; gap: 10px;
+    }
+    .panel-title i { color: var(--indigo); }
+
+    /* Prompt textarea */
+    .prompt-area {
+      width: 100%; min-height: 100px; padding: 14px 16px;
+      background: var(--bg3); border: 1px solid var(--border2);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+      resize: vertical; outline: none; transition: border-color 0.2s;
+    }
+    .prompt-area:focus { border-color: var(--indigo); }
+    .prompt-area::placeholder { color: var(--text3); }
+
+    /* Grid 2 cols */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    /* File upload zone */
+    .upload-zone {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 180px; border: 2px dashed var(--border2);
+      border-radius: var(--radius-sm); background: var(--bg3);
+      cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;
+      color: var(--text3); font-size: 0.85rem; text-align: center; gap: 8px;
+    }
+    .upload-zone:hover { border-color: var(--indigo); background: rgba(99,102,241,0.05); }
+    .upload-zone.has-file { border-color: var(--teal); border-style: solid; }
+    .upload-zone i { font-size: 2rem; color: var(--text3); }
+    .upload-zone.has-file i.fas.fa-cloud-upload-alt { display: none; }
+    .upload-zone img { max-width: 100%; max-height: 100%; object-fit: contain; position: absolute; inset: 0; padding: 8px; }
+    .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .remove-btn {
+      position: absolute; top: 6px; left: 6px;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--rose); border: none; color: #fff;
+      cursor: pointer; font-size: 0.75rem; z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Primary button */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 28px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--indigo), #818cf8);
+      color: #fff; font-family: 'Cairo', sans-serif; font-weight: 700;
+      font-size: 0.95rem; border: none; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(99,102,241,0.5); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: var(--radius-sm);
+      background: var(--bg3); border: 1px solid var(--border2);
+      color: var(--text2); font-family: 'Cairo', sans-serif; font-weight: 600;
+      font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-secondary:hover { color: var(--text); border-color: var(--indigo); }
+
+    /* Spinner */
+    .spinner {
+      display: none; width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error message */
+    .error-msg { display: none; color: #fb7185; font-size: 0.88rem; margin-top: 8px; }
+
+    /* Result area */
+    .result-area {
+      margin-top: 24px; min-height: 200px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .result-area img { max-width: 100%; max-height: 380px; object-fit: contain; border-radius: 8px; }
+    .result-area p { color: var(--text3); font-size: 0.9rem; }
+
+    .download-btn {
+      margin-top: 12px;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 20px; border-radius: var(--radius-sm);
+      background: var(--teal-s); border: 1px solid var(--teal);
+      color: var(--teal); font-family: 'Cairo', sans-serif; font-weight: 600;
+      font-size: 0.88rem; text-decoration: none; transition: all 0.2s;
+    }
+    .download-btn:hover { background: var(--teal); color: #fff; }
+
+    .extract-output {
+      width: 100%; min-height: 180px;
+      background: var(--bg3); border: 1px solid var(--border2);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: 'Tajawal', sans-serif; font-size: 0.95rem;
+      padding: 14px 16px; resize: vertical; outline: none;
+    }
+
+    .row-action {
+      display: flex; align-items: center; gap: 12px; margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ================================================
+       ██████  TEACHER APP
+    ================================================ */
+    .teacher-wrap { animation: fadeSlide 0.25s ease; }
+
+    /* Stepper */
+    .t-stepper {
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 32px; gap: 0;
+    }
+    .t-step-indicator {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; position: relative; z-index: 2;
+    }
+    .t-step-circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg2); color: var(--text3);
+      font-size: 1rem; transition: all 0.3s;
+    }
+    .t-step-indicator.active .t-step-circle {
+      border-color: var(--indigo); background: var(--indigo); color: #fff;
+      box-shadow: 0 0 16px rgba(99,102,241,0.4);
+    }
+    .t-step-indicator.current .t-step-circle {
+      border-color: var(--indigo); background: var(--bg2); color: var(--indigo);
+    }
+    .t-step-label { font-size: 0.78rem; font-weight: 700; color: var(--text3); white-space: nowrap; }
+    .t-step-indicator.active .t-step-label,
+    .t-step-indicator.current .t-step-label { color: var(--indigo); }
+
+    .t-step-divider {
+      flex: 1; height: 2px; background: var(--border2);
+      margin: 0 8px; position: relative; top: -14px;
+      transition: background 0.4s;
+    }
+    .t-step-divider.filled { background: var(--indigo); }
+
+    /* Step content */
+    .t-step-content {
+      display: none; flex-direction: column;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; min-height: 460px;
+    }
+    .t-step-body { padding: 28px 32px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+    .t-step-header h2 { font-size: 1.3rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .t-step-header p { color: var(--text2); font-size: 0.9rem; }
+
+    .t-textarea {
+      flex: 1; width: 100%; min-height: 200px; padding: 14px 16px;
+      background: var(--bg3); border: 1px solid var(--border2);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: 'Tajawal', sans-serif; font-size: 0.95rem;
+      resize: vertical; outline: none; transition: border-color 0.2s;
+    }
+    .t-textarea:focus { border-color: var(--indigo); }
+    .t-textarea::placeholder { color: var(--text3); }
+
+    /* Form fields */
+    .t-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text2); margin-bottom: 8px; }
+    .t-select, .t-input {
+      width: 100%; padding: 11px 14px;
+      background: var(--bg3); border: 1px solid var(--border2);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: 'Cairo', sans-serif; font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s; appearance: none;
+    }
+    .t-select:focus, .t-input:focus { border-color: var(--indigo); }
+    .t-select option { background: var(--bg2); }
+
+    /* Step actions bar */
+    .t-step-actions {
+      padding: 16px 28px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg3);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border-radius: var(--radius-sm);
+      background: transparent; border: none; color: var(--text2);
+      font-family: 'Cairo', sans-serif; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-teal {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--teal), #2dd4bf);
+      color: #fff; font-family: 'Cairo', sans-serif; font-weight: 700;
+      font-size: 0.95rem; border: none; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(20,184,166,0.35); transition: all 0.2s;
+    }
+    .btn-teal:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(20,184,166,0.5); }
+    .btn-teal:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Generated text */
+    .t-generated {
+      flex: 1; width: 100%; padding: 24px 28px;
+      background: #fff; color: #1e293b;
+      font-family: 'Tajawal', sans-serif; font-size: 1rem; line-height: 1.9;
+      resize: none; outline: none; border: none; min-height: 360px;
+    }
+
+    /* Result header bar */
+    .t-result-bar {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .t-result-bar h3 { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+
+    /* Overlay for loading */
+    .t-overlay {
+      display: none; position: absolute; inset: 0;
+      background: rgba(15,17,23,0.85); backdrop-filter: blur(6px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      z-index: 20; border-radius: var(--radius);
+    }
+    .t-overlay .big-spinner {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 3px solid rgba(99,102,241,0.3);
+      border-top-color: var(--indigo);
+      animation: spin 0.8s linear infinite;
+    }
+    .t-overlay p { color: var(--text2); font-size: 0.95rem; font-weight: 600; }
+    .t-step-content { position: relative; }
+
+    /* Upload btn for teacher */
+    .btn-upload-doc {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 18px; border-radius: var(--radius-sm);
+      background: var(--bg3); border: 1px solid var(--border2);
+      color: var(--text2); font-family: 'Cairo', sans-serif; font-weight: 600;
+      font-size: 0.85rem; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-upload-doc:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    /* Section label */
+    .section-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+
+    /* ================================================
+       RESPONSIVE
+    ================================================ */
+    @media (max-width: 640px) {
+      .main { padding: 20px 14px; }
+      .panel-card { padding: 18px; }
+      .app-nav-btn span { display: none; }
+      .t-step-label { display: none; }
+      .header-inner { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================ HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-brain"></i></div>
+      <span>أدوات الذكاء الاصطناعي</span>
+    </div>
+    <nav class="app-nav">
+      <button class="app-nav-btn" data-app="tools" onclick="switchApp('tools')">
+        <i class="fas fa-images"></i><span>أدوات الصور والنصوص</span>
+      </button>
+      <button class="app-nav-btn" data-app="teacher" onclick="switchApp('teacher')">
+        <i class="fas fa-chalkboard-teacher"></i><span>المُعَلِّم الذكي</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================================================ MAIN -->
+<main class="main">
+
+  <!-- ████████████ APP 1 — TOOLS ████████████ -->
+  <div id="tools-app">
+    <div class="tools-tabs">
+      <button class="tool-tab-btn" data-tab="generate" onclick="switchToolTab('generate')">
+        <i class="fas fa-magic"></i> إنشاء صورة
+      </button>
+      <button class="tool-tab-btn" data-tab="edit" onclick="switchToolTab('edit')">
+        <i class="fas fa-paint-brush"></i> تعديل صورة
+      </button>
+      <button class="tool-tab-btn" data-tab="merge" onclick="switchToolTab('merge')">
+        <i class="fas fa-object-group"></i> دمج الصور
+      </button>
+      <button class="tool-tab-btn" data-tab="extract" onclick="switchToolTab('extract')">
+        <i class="fas fa-file-alt"></i> استخراج نص
+      </button>
+    </div>
+
+    <!-- PANEL: Generate -->
+    <div class="tool-panel" id="panel-generate">
+      <div class="panel-card">
+        <div class="panel-title"><i class="fas fa-magic"></i> إنشاء صورة من وصف نصي</div>
+        <textarea id="gen-prompt" class="prompt-area" rows="3"
+          placeholder="مثال: قطة رائد فضاء ترتدي خوذة زجاجية في الفضاء المرصع بالنجوم..."></textarea>
+        <div class="row-action">
+          <button id="gen-btn" class="btn-primary" onclick="generateImage()">
+            <span class="spinner" id="gen-spinner"></span>
+            <i class="fas fa-magic"></i> إنشاء الصورة
+          </button>
+        </div>
+        <p class="error-msg" id="gen-error"></p>
+        <div class="result-area" id="gen-result">
+          <p>ستظهر صورتك المُنشأة هنا</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: Edit -->
+    <div class="tool-panel" id="panel-edit">
+      <div class="panel-card">
+        <div class="panel-title"><i class="fas fa-paint-brush"></i> تعديل صورة بوصف نصي</div>
+        <div class="grid-2">
+          <div>
+            <label class="t-label">الصورة الأصلية</label>
+            <div class="upload-zone" id="edit-preview">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>اختر صورة أو اسحبها هنا</span>
+              <small>PNG · JPG · WEBP</small>
+              <input type="file" id="edit-file" accept="image/png,image/jpeg,image/webp">
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <label class="t-label">وصف التعديل المطلوب</label>
+            <textarea id="edit-prompt" class="prompt-area" style="flex:1;min-height:130px;"
+              placeholder="مثال: أضف قبعة حمراء على رأس الشخص..."></textarea>
+          </div>
+        </div>
+        <div class="row-action">
+          <button id="edit-btn" class="btn-primary" onclick="editImage()">
+            <span class="spinner" id="edit-spinner"></span>
+            <i class="fas fa-paint-brush"></i> تعديل الصورة
+          </button>
+        </div>
+        <p class="error-msg" id="edit-error"></p>
+        <div class="result-area" id="edit-result"><p>ستظهر صورتك المعدلة هنا</p></div>
+      </div>
+    </div>
+
+    <!-- PANEL: Merge -->
+    <div class="tool-panel" id="panel-merge">
+      <div class="panel-card">
+        <div class="panel-title"><i class="fas fa-object-group"></i> دمج صورتين مع وصف نصي</div>
+        <div class="grid-3">
+          <div>
+            <label class="t-label">الصورة الأولى</label>
+            <div class="upload-zone" id="merge-preview1">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>اختر الصورة الأولى</span>
+              <input type="file" id="merge-file1" accept="image/png,image/jpeg,image/webp">
+            </div>
+          </div>
+          <div>
+            <label class="t-label">الصورة الثانية</label>
+            <div class="upload-zone" id="merge-preview2">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>اختر الصورة الثانية</span>
+              <input type="file" id="merge-file2" accept="image/png,image/jpeg,image/webp">
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <label class="t-label">وصف طريقة الدمج</label>
+            <textarea id="merge-prompt" class="prompt-area" style="flex:1;min-height:130px;"
+              placeholder="مثال: ادمج الشخص من الصورة الأولى مع خلفية الصورة الثانية..."></textarea>
+          </div>
+        </div>
+        <div class="row-action">
+          <button id="merge-btn" class="btn-primary" onclick="mergeImages()">
+            <span class="spinner" id="merge-spinner"></span>
+            <i class="fas fa-object-group"></i> دمج الصور
+          </button>
+        </div>
+        <p class="error-msg" id="merge-error"></p>
+        <div class="result-area" id="merge-result"><p>ستظهر الصورة المدمجة هنا</p></div>
+      </div>
+    </div>
+
+    <!-- PANEL: Extract -->
+    <div class="tool-panel" id="panel-extract">
+      <div class="panel-card">
+        <div class="panel-title"><i class="fas fa-file-alt"></i> استخراج نص مكتوب بخط اليد</div>
+        <div class="grid-2">
+          <div>
+            <label class="t-label">صورة النص</label>
+            <div class="upload-zone" id="extract-preview">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>اختر صورة تحتوي على نص</span>
+              <small>PNG · JPG · WEBP</small>
+              <input type="file" id="extract-file" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div class="row-action">
+              <button id="extract-btn" class="btn-primary" onclick="extractText()">
+                <span class="spinner" id="extract-spinner"></span>
+                <i class="fas fa-search"></i> استخراج النص
+              </button>
+            </div>
+            <p class="error-msg" id="extract-error"></p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label class="t-label">النص المستخرج</label>
+            <textarea id="extract-result" class="extract-output" readonly
+              placeholder="سيظهر النص المستخرج هنا..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tools-app -->
+
+
+  <!-- ████████████ APP 2 — TEACHER ████████████ -->
+  <div id="teacher-app" class="teacher-wrap">
+
+    <!-- Stepper -->
+    <div class="t-stepper">
+      <div class="t-step-indicator" onclick="if(teacherStep>1)teacherGoStep(1)">
+        <div class="t-step-circle"><i class="fas fa-file-alt"></i></div>
+        <span class="t-step-label">المثال المرجعي</span>
+      </div>
+      <div class="t-step-divider" id="tdiv1"></div>
+      <div class="t-step-indicator" onclick="if(teacherStep>2)teacherGoStep(2)">
+        <div class="t-step-circle"><i class="fas fa-sliders-h"></i></div>
+        <span class="t-step-label">تفاصيل التقييم</span>
+      </div>
+      <div class="t-step-divider" id="tdiv2"></div>
+      <div class="t-step-indicator">
+        <div class="t-step-circle"><i class="fas fa-wand-magic-sparkles"></i></div>
+        <span class="t-step-label">النتيجة والتعديل</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="t-step-content" id="t-step-1">
+      <div id="t-extract-overlay" class="t-overlay">
+        <div class="big-spinner"></div>
+        <p>جاري استخراج النص من الملف...</p>
+      </div>
+      <div class="t-step-body">
+        <div class="section-row">
+          <div class="t-step-header">
+            <h2>أدخل المثال المرجعي</h2>
+            <p>الصق نص امتحان أو تمرين سابق يعجبك نمطه، أو ارفع ملف مباشرة.</p>
+          </div>
+          <label class="btn-upload-doc">
+            <i class="fas fa-upload"></i> رفع ملف (PDF · Word · TXT)
+            <input type="file" accept=".pdf,.docx,.txt" style="display:none" onchange="teacherUploadFile(event)">
+          </label>
+        </div>
+        <textarea id="t-example-text" class="t-textarea"
+          placeholder="الصق نص الامتحان هنا... مثال:&#10;التمرين الأول: أربط بسهم...&#10;التمرين الثاني: رتب الأعداد..."></textarea>
+      </div>
+      <div class="t-step-actions">
+        <span></span>
+        <button class="btn-teal" onclick="if(document.getElementById('t-example-text').value.trim())teacherGoStep(2)">
+          التالي <i class="fas fa-chevron-left"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="t-step-content" id="t-step-2">
+      <div class="t-step-body">
+        <div class="t-step-header">
+          <h2>تفاصيل التقييم الجديد</h2>
+          <p>حدد المعطيات التي سيبنى عليها التقييم بنفس نمط المثال.</p>
+        </div>
+        <div class="grid-2" style="gap:24px;flex:1;">
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <label class="t-label">المستوى الدراسي</label>
+              <select id="t-level" class="t-select">
+                <option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option>
+                <option>الصف الرابع</option><option>الصف الخامس</option><option>الصف السادس</option>
+              </select>
+            </div>
+            <div>
+              <label class="t-label">المادة</label>
+              <select id="t-subject" class="t-select">
+                <option>اللغة العربية</option><option>الرياضيات</option><option>التربية الإسلامية</option>
+                <option>التربية العلمية</option><option>التاريخ والجغرافيا</option>
+                <option>التربية المدنية</option><option>اللغة الفرنسية</option><option>اللغة الإنجليزية</option>
+              </select>
+            </div>
+            <div>
+              <label class="t-label">نوع التقييم</label>
+              <select id="t-type" class="t-select">
+                <option>امتحان فصلي</option><option>تقييم مستمر</option>
+                <option>وضعية إدماجية</option><option>وضعية علاجية</option><option>تمرين منزلي</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <label class="t-label">موضوع الدرس <span style="color:var(--rose)">*</span></label>
+              <input type="text" id="t-topic" class="t-input"
+                placeholder="مثال: الكسور العشرية، الجملة الفعلية...">
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;">
+              <label class="t-label">ملاحظات إضافية (اختياري)</label>
+              <textarea id="t-notes" class="t-textarea" style="flex:1;min-height:120px;"
+                placeholder="مثال: ركز على الفهم، استخدم أسماء حيوانات في المسألة..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="t-step-actions">
+        <button class="btn-ghost" onclick="teacherGoStep(1)">
+          <i class="fas fa-chevron-right"></i> السابق
+        </button>
+        <button class="btn-teal" onclick="teacherGenerate()">
+          <i class="fas fa-wand-magic-sparkles"></i> توليد التقييم الآن
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="t-step-content" id="t-step-3">
+      <div id="t-gen-overlay" class="t-overlay">
+        <div class="big-spinner"></div>
+        <p>يقوم الذكاء الاصطناعي بتحليل المثال وصياغة الأسئلة...</p>
+      </div>
+      <div class="t-result-bar">
+        <h3><i class="fas fa-file-contract" style="color:var(--teal);margin-left:8px;"></i>التقييم المولّد (قابل للتعديل)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="t-copy-btn" class="btn-secondary" onclick="teacherCopy()">
+            <i class="fas fa-copy"></i> نسخ النص
+          </button>
+          <button class="btn-secondary" onclick="teacherGenerate()">
+            <i class="fas fa-redo"></i> إعادة التوليد
+          </button>
+        </div>
+      </div>
+      <textarea id="t-generated" class="t-generated"
+        placeholder="سيظهر التقييم هنا..."></textarea>
+      <div class="t-step-actions">
+        <button class="btn-ghost" onclick="teacherGoStep(2)">
+          <i class="fas fa-chevron-right"></i> السابق
+        </button>
+        <span style="color:var(--text3);font-size:0.8rem;">يمكنك تعديل النص مباشرة في المربع أعلاه</span>
+      </div>
+    </div>
+
+  </div><!-- /teacher-app -->
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
